@@ -140,24 +140,37 @@ final class PageService
     {
         $user = request()->user();
 
-        // Fixed slug
-        $slug = empty($slug) && !in_array($lang, array_keys(config('app.langs'))) ? $lang : $slug;
-        // Fixed lang support
-        $lang = in_array($lang, array_keys(config('app.langs'))) ? $lang : 'en';
+        $availableLocales = array_keys(config('app.langs', []));
+        $requestedLocale = in_array($lang, $availableLocales, true) ? $lang : null;
 
-        $query = $this->pageRepository->query();
-
-        $query->where('is_published', true);
-
-        if ($lang === 'en') {
-            $query->where('slug', strtolower($slug));
-        } else {
-            $query->whereHas('translations', function ($query) use ($lang, $slug) {
-                $query->where('attribute', 'slug')
-                    ->where('locale', $lang)
-                    ->whereRaw('LOWER(value) = ?', [strtolower($slug)]);
-            });
+        // With an unprefixed URL, the first route segment is the slug.
+        if ($requestedLocale === null && $slug === '') {
+            $slug = $lang;
         }
+
+        $preferredLocale = $user?->lang
+            ?: session()->get('lang')
+            ?: request()->getPreferredLanguage($availableLocales)
+            ?: config('app.locale', 'en');
+
+        if (! in_array($preferredLocale, $availableLocales, true)) {
+            $preferredLocale = in_array('en', $availableLocales, true)
+                ? 'en'
+                : (reset($availableLocales) ?: 'en');
+        }
+
+        // An explicit locale in the URL takes precedence; otherwise use the user's preference.
+        $locale = $requestedLocale ?? $preferredLocale;
+
+        $query = $this->pageRepository->query()
+            ->where('is_published', true)
+            ->where(function ($query) use ($slug) {
+                $query->whereRaw('LOWER(slug) = ?', [strtolower($slug)])
+                    ->orWhereHas('translations', function ($translationQuery) use ($slug) {
+                        $translationQuery->where('attribute', 'slug')
+                            ->whereRaw('LOWER(value) = ?', [strtolower($slug)]);
+                    });
+            });
 
         $page = $query->first();
 
@@ -165,23 +178,21 @@ final class PageService
             throw new ReportError(__('Page not found'), 404);
         }
 
-        $path = $lang === 'en'
-            ? $page->path
-            : $page->{"path_{$lang}"};
+        $localizedPath = $locale === 'en' ? $page->path : $page->{"path_{$locale}"};
+        $path = $localizedPath && file_exists($localizedPath) ? $localizedPath : $page->path;
 
         if (!file_exists($path)) {
             throw new ReportError(__('Page not found'), 404);
         }
 
-        $currentLang = !empty($user) ? $user->lang : app()->getLocale();
+        $localizedSlug = $locale === 'en' ? $page->slug : ($page->{"slug_{$locale}"} ?: $page->slug);
+        $currentPath = request()->path();
+        $expectedPath = $locale . '/' . $localizedSlug;
 
-        // Redirect current lang
-        if ($currentLang != $lang) {
-            $page = $page->localize();
+        if (trim($currentPath, '/') !== trim($expectedPath, '/')) {
             return redirect()->route('pages', [
-                'locale' =>
-                    $currentLang,
-                'slug' => $page->slug
+                'locale' => $locale,
+                'slug' => $localizedSlug,
             ]);
         }
 
