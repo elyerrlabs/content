@@ -32,33 +32,7 @@
 
                 <!-- Layout selector -->
                 <div class="px-6 pt-4 pb-3 border-b border-gray-100 dark:border-gray-700">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'footer']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout', 'footer') === 'footer'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-page-layout-footer text-sm"></i>
-                            {{ __('Footer') }}
-                        </a>
-
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'header']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout') === 'header'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-page-layout-header text-sm"></i>
-                            {{ __('Header') }}
-                        </a>
-
-                        <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'schema']) }}"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150
-                            {{ request('layout') === 'schema'
-                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-800'
-                                : 'text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700/50' }}">
-                            <i class="mdi mdi-code-braces text-sm"></i>
-                            {{ __('Schema') }}
-                        </a>
+                    <div class="flex flex-wrap items-center gap-1.5"> 
 
                         <a href="{{ route('module.content.admin.layouts.schema', ['layout' => 'favicon']) }}"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150

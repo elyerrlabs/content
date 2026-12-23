@@ -7,15 +7,10 @@
   {
     "name": "settings",
     "description": "Dedicated group for managing configuration permissions through services",
-    "services": []
-  },
-  {
-    "name": "developer",
-    "description": "Environment for developers to build, test, and deploy applications.",
     "services": [
       {
-        "name": "Content Pages",
-        "description": "Page generator",
+        "name": "Content",
+        "description": "Content service",
         "actions": [
           {
             "name": "full",
@@ -53,10 +48,16 @@
             "web": 1
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "name": "developer",
+    "description": "Environment for developers to build, test, and deploy applications.",
+    "services": [
       {
-        "name": "Content Seo",
-        "description": "Improves your website's visibility on search engines.",
+        "name": "Content",
+        "description": "Content service",
         "actions": [
           {
             "name": "full",
@@ -69,25 +70,29 @@
             "name": "view",
             "public": 0,
             "active": 1,
-            "api_key": 0
+            "api_key": 0,
+            "web": 1
           },
           {
             "name": "create",
             "public": 0,
             "active": 1,
-            "api_key": 0
+            "api_key": 0,
+            "web": 1
+          },
+          {
+            "name": "update",
+            "public": 0,
+            "active": 1,
+            "api_key": 0,
+            "web": 1
           },
           {
             "name": "destroy",
             "public": 0,
             "active": 1,
-            "api_key": 0
-          },
-          {
-            "name": "reset",
-            "public": 0,
-            "active": 1,
-            "api_key": 0
+            "api_key": 0,
+            "web": 1
           }
         ]
       }

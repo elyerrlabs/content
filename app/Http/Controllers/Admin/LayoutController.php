@@ -14,8 +14,8 @@ class LayoutController extends WebController
     public function __construct(public PageService $pageService)
     {
         parent::__construct();
-        $this->middleware('userCanAny:developer:content-pages:full,developer:content-pages:view')->only('form');
-        $this->middleware('userCanAny:developer:content-pages:full,developer:content-pages:update')->only('update');
+        $this->middleware('userCanAny:developer:content:full,developer:content:view')->only('form');
+        $this->middleware('userCanAny:developer:content:full,developer:content:update')->only('update');
     }
 
     /**
@@ -27,7 +27,7 @@ class LayoutController extends WebController
     {
         if (!$request->has('layout')) {
             return redirect()->route('module.content.admin.layouts.schema', [
-                'layout' => 'schema'
+                'layout' => 'privacy'
             ]);
         }
 

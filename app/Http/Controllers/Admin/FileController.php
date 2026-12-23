@@ -12,9 +12,9 @@ class FileController extends WebController
     public function __construct(protected FileService $fileService)
     {
         parent::__construct();
-        $this->middleware("userCanAny:developer:content-seo:full,developer:content-seo:view")->only('index', 'show');
-        $this->middleware("userCanAny:developer:content-seo:full,developer:content-seo:create")->only('store', );
-        $this->middleware("userCanAny:developer:content-seo:full,developer:content-seo:destroy")->only('delete');
+        $this->middleware("userCanAny:developer:content:full,developer:content:view")->only('index', 'show');
+        $this->middleware("userCanAny:developer:content:full,developer:content:create")->only('store', );
+        $this->middleware("userCanAny:developer:content:full,developer:content:destroy")->only('delete');
     }
 
     /**

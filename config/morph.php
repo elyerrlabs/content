@@ -27,6 +27,6 @@ return [
   */
 
   // Example morph models
-  "module_content_page" => \Content\App\Models\Page::class,
+  //"module_content_page" => \Content\App\Models\Page::class,
 
 ];
