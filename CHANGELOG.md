@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog], and this project adheres to Semantic 
 ### Removed
 - Remove the Blade page creator and its associated resources in preparation for the independent Pages module.
 
+### Feat
+- append file extensions to public file URLs
+
 ---
 
 ## [v1.0.1]
