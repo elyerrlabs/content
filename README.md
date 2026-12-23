@@ -1,110 +1,88 @@
 # Content Module
 
-The **Content** module provides a complete content management layer for the platform. It centralizes page creation, SEO configuration, layouts, and search engine indexing while remaining fully integrated with Laravel and Blade.
+The **Content** module provides website customization and content management capabilities for Elyerr OAuth2 Passport Server.
 
-Unlike traditional CMS solutions that replace Laravel's rendering engine, this module uses **Blade** as its native template engine, allowing developers to leverage the entire Laravel ecosystem without limitations.
+It centralizes shared website layouts, authentication page customization, legal policies, and media management while remaining integrated with Laravel and Blade.
+
+The module allows administrators to customize the platform's public-facing content and appearance without modifying the application's core source code.
 
 ## Features
 
-* **Page Builder**
+### Layout Management
 
-  * Create and manage dynamic pages.
-  * Full support for Laravel Blade templates.
-  * Access to all Blade directives, components, layouts, and helpers.
-  * Route-based page rendering.
+Manage shared visual elements used throughout the platform.
 
-* **SEO Management**
+- **Header:** Customize the website header.
+- **Footer:** Customize the website footer.
+- **Favicon:** Manage the website favicon.
+- **Privacy Modal:** Configure the modal used to display privacy settings.
+- **Fonts:** Manage custom fonts used across the platform.
 
-  * Configure SEO metadata for authentication pages:
+### Static Pages
 
-    * Login
-    * Register
-    * Forgot Password
-    * Reset Password
-    * Email Verification
-  * Custom meta titles.
-  * Meta descriptions.
-  * Open Graph tags.
-  * Twitter Cards.
-  * Canonical URLs.
+Customize the Blade views used by the authentication system and configure their SEO metadata.
 
-* **Custom Pages**
+Supported pages:
 
-  * Create unlimited static or dynamic pages.
-  * Blade-powered templates.
-  * Custom routes.
-  * SEO configuration per page.
+- Login
+- Register
+- Forgot Password
 
-* **Layout Management**
+SEO capabilities include:
 
-  * Create and edit reusable layouts.
-  * Shared headers, footers, and sections.
-  * Blade inheritance support.
-  * Flexible page composition.
+- Custom meta titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Twitter Cards.
+- Canonical URLs.
 
-* **Search Engine Indexing**
+### Policies Management
 
-  * Automatic sitemap generation.
-  * Search engine friendly URLs.
-  * Page indexing management.
-  * Robots configuration support.
+Manage the legal documents and policies presented to users.
 
-* **Developer Friendly**
+Supported policies:
 
-  * Built entirely on Laravel.
-  * Native Blade rendering.
-  * Modular architecture.
-  * Easy to extend.
-  * Suitable for custom applications, portals, and enterprise projects.
+- Terms and Conditions.
+- Privacy Policy.
+- Cookie Policy.
 
-## Why Blade?
+Administrators can maintain and update policy content independently of the application's core source code.
 
-Most CMS platforms introduce their own template language or rendering engine.
+### Media Management
 
-The Content module keeps everything inside Laravel, allowing developers to use:
+A centralized media library for uploading and managing files used throughout the platform.
 
-* Blade Components
-* Blade Directives
-* View Composers
-* Laravel Helpers
-* Middleware
-* Service Container
-* Dependency Injection
-* Live Laravel features without restrictions
+Features include:
 
-This makes it possible to build highly dynamic pages while maintaining a clean and familiar development workflow.
-
-## Use Cases
-
-* Corporate websites
-* Landing pages
-* Authentication pages
-* Legal pages
-* Marketing pages
-* Documentation
-* Custom portals
-* SaaS websites
-* Identity Server front-end
+- Image uploads and management.
+- Centralized media storage.
+- Media reuse across supported module features.
+- Image assets for website layouts and SEO metadata.
 
 ## Architecture
 
-The module is designed to work as an independent package within the platform's modular architecture.
+The Content module follows the platform's modular architecture and is designed to operate independently from the Elyerr application core.
 
-It integrates seamlessly with the routing system, view engine, SEO services, and indexing components while remaining completely decoupled from the application core.
+Its responsibilities are limited to website customization and content resources. It does not replace Laravel's rendering engine or introduce a separate template language.
 
-## Future Roadmap
+Blade remains the rendering engine for the module's static pages and layouts.
 
-* Visual page editor
-* Page versioning
-* Media manager
-* Content blocks
-* Navigation menus
-* Localization support
-* Revision history
-* Scheduled publishing
-* Draft/Publish workflow
-* Theme support
+The module maintains its own:
+
+- Routes.
+- Resources and views.
+- Components.
+- Service providers.
+- Configuration.
+- Database resources.
+- Versioning and release cycle.
+
+## Extensibility
+
+The module is designed to allow future functionality without coupling website customization to the application core.
+
+Additional capabilities can be introduced through independent module updates, preserving compatibility with the existing platform whenever the module's compatibility requirements are met.
 
 ## License
 
-This module is part of the modular Authorization Server platform and follows the project's licensing terms.
+This module is distributed under the MIT License unless otherwise specified by its license file.
