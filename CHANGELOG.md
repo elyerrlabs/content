@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog], and this project adheres to Semantic Versioning.
 
-## Unreleased
+## v2.0.0
 
 ### Removed
 - Remove the Blade page creator and its associated resources in preparation for the independent Pages module.
@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog], and this project adheres to Semantic 
 
 ---
 
-## [v1.0.1]
+## v1.0.1
 
 - Gallery support added
 - Add storage support for public files and s3
