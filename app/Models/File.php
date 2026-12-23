@@ -31,7 +31,12 @@ class File extends Master
             return null;
         }
 
-        return route('module.content.web.render.file', ['id' => $this->id]);
+        $extension = pathinfo($this->path, PATHINFO_EXTENSION);
+
+        return route('module.content.web.render.file', [
+            'id' => $this->id,
+            'filename' => $extension !== '' ? 'file.' . $extension : 'file',
+        ]);
     }
 
     /**
